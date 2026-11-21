@@ -1,0 +1,24 @@
+{
+  "name": "kunal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade 3D Developer Portfolio for Kunal Khyade (MERN Stack)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "build:client": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "seed": "npm run seed --prefix server",
+    "seed:admin": "npm run seed:admin --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "author": "Kunal Khyade",
+  "license": "MIT"
+}
