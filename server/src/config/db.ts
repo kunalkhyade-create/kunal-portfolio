@@ -5,6 +5,10 @@ let mongodInstance: any = null;
 
 export const connectDB = async (): Promise<void> => {
   try {
+    if (mongoose.connection.readyState >= 1) {
+      return;
+    }
+
     mongoose.set('strictQuery', true);
     
     // Attempt connecting to the configured URI

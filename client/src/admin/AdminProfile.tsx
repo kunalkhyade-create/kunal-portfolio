@@ -181,18 +181,16 @@ export const AdminProfile: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setHeroVisualType('photo')}
-                className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${
-                  heroVisualType === 'photo'
+                className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${heroVisualType === 'photo'
                     ? 'border-primary bg-primary/10 shadow-glow-primary'
                     : 'border-border bg-[#11131B] hover:border-primary/40'
-                }`}
+                  }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    heroVisualType === 'photo'
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${heroVisualType === 'photo'
                       ? 'bg-primary text-white'
                       : 'bg-white/5 text-muted'
-                  }`}
+                    }`}
                 >
                   <ImageIcon className="w-5 h-5" />
                 </div>
@@ -213,18 +211,16 @@ export const AdminProfile: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setHeroVisualType('globe')}
-                className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${
-                  heroVisualType === 'globe'
+                className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${heroVisualType === 'globe'
                     ? 'border-secondary bg-secondary/10 shadow-glow-secondary'
                     : 'border-border bg-[#11131B] hover:border-secondary/40'
-                }`}
+                  }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    heroVisualType === 'globe'
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${heroVisualType === 'globe'
                       ? 'bg-secondary text-white'
                       : 'bg-white/5 text-muted'
-                  }`}
+                    }`}
                 >
                   <Globe className="w-5 h-5" />
                 </div>
