@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   ShieldAlert,
+  Images,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/common/Button';
@@ -31,6 +32,7 @@ const adminNavItems = [
   { label: 'Resume PDF', to: '/admin/resume', icon: <FileText className="w-4 h-4" /> },
   { label: 'Inquiries', to: '/admin/messages', icon: <MessageSquare className="w-4 h-4" /> },
   { label: 'Site Settings', to: '/admin/settings', icon: <Settings className="w-4 h-4" /> },
+  { label: 'Media Library', to: '/admin/media', icon: <Images className="w-4 h-4" /> },
 ];
 
 export const AdminLayout: React.FC = () => {

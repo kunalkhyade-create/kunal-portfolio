@@ -14,6 +14,12 @@ export interface IProfile extends Document {
   isAvailableForHire: boolean;
   availabilityMessage: string;
   avatarUrl?: string;
+  avatarPublicId?: string;
+  heroVisualType: 'photo' | 'globe';
+  aboutImageUrl?: string;
+  aboutImagePublicId?: string;
+  heroBgUrl?: string;
+  heroBgPublicId?: string;
 }
 
 const ProfileSchema = new Schema<IProfile>(
@@ -35,6 +41,12 @@ const ProfileSchema = new Schema<IProfile>(
     isAvailableForHire: { type: Boolean, default: true },
     availabilityMessage: { type: String, default: 'Available for Internships & Full-Stack Developer Roles' },
     avatarUrl: { type: String, default: '' },
+    avatarPublicId: { type: String, default: '' },
+    heroVisualType: { type: String, enum: ['photo', 'globe'], default: 'photo' },
+    aboutImageUrl: { type: String, default: '' },
+    aboutImagePublicId: { type: String, default: '' },
+    heroBgUrl: { type: String, default: '' },
+    heroBgPublicId: { type: String, default: '' },
   },
   { timestamps: true }
 );

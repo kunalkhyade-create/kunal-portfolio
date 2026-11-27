@@ -6,6 +6,7 @@ import { ICertification } from '../types';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
+import { ImageUploader } from '../components/common/ImageUploader';
 
 export const AdminCertifications: React.FC = () => {
   const [certifications, setCertifications] = useState<ICertification[]>([]);
@@ -235,15 +236,16 @@ export const AdminCertifications: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold">Certificate Image (Cloudinary Upload)</label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-              className="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white"
-            />
-          </div>
+          <ImageUploader
+            label="Certificate Image"
+            currentImageUrl={imageUrl}
+            onFileSelect={(file) => setImageFile(file)}
+            onRemove={() => {
+              setImageFile(null);
+              setImageUrl('');
+            }}
+            hint="JPG, JPEG, PNG, WebP • Max 5MB"
+          />
 
           <div className="pt-4 border-t border-border flex justify-end gap-3">
             <Button type="button" variant="ghost" onClick={() => setModalOpen(false)}>

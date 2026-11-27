@@ -7,6 +7,7 @@ import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
+import { ImageUploader } from '../components/common/ImageUploader';
 
 export const AdminProjects: React.FC = () => {
   const [projects, setProjects] = useState<IProject[]>([]);
@@ -332,18 +333,16 @@ export const AdminProjects: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold">Screenshot Upload (Cloudinary) or Image URL</label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)}
-              className="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:brightness-110"
-            />
-            {thumbnailUrl && !thumbnailFile && (
-              <p className="text-[11px] text-muted truncate mt-1">Current Image: {thumbnailUrl}</p>
-            )}
-          </div>
+          <ImageUploader
+            label="Project Thumbnail / Screenshot"
+            currentImageUrl={thumbnailUrl}
+            onFileSelect={(file) => setThumbnailFile(file)}
+            onRemove={() => {
+              setThumbnailFile(null);
+              setThumbnailUrl('');
+            }}
+            hint="JPG, JPEG, PNG, WebP • Max 5MB • Recommended: 16:9 ratio"
+          />
 
           <div className="flex items-center gap-2 pt-2">
             <input

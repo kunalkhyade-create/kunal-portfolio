@@ -11,6 +11,7 @@ import resumeRoutes from './resumeRoutes.js';
 import contactRoutes from './contactRoutes.js';
 import settingsRoutes from './settingsRoutes.js';
 import adminStatsRoutes from './adminStatsRoutes.js';
+import mediaRoutes from './mediaRoutes.js';
 
 const apiRouter = Router();
 
@@ -26,5 +27,6 @@ apiRouter.use('/resume', resumeRoutes);
 apiRouter.use('/contact', contactRoutes);
 apiRouter.use('/settings', settingsRoutes);
 apiRouter.use('/admin', adminStatsRoutes);
+apiRouter.use('/media', mediaRoutes);
 
 export default apiRouter;

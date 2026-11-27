@@ -12,6 +12,9 @@ export interface IExperience extends Document {
   isCurrent: boolean;
   responsibilities: string[];
   certificateUrl?: string;
+  certificatePublicId?: string;
+  logoUrl?: string;
+  logoPublicId?: string;
   order: number;
 }
 
@@ -31,6 +34,9 @@ const ExperienceSchema = new Schema<IExperience>(
     isCurrent: { type: Boolean, default: false },
     responsibilities: [{ type: String }],
     certificateUrl: { type: String, default: '' },
+    certificatePublicId: { type: String, default: '' },
+    logoUrl: { type: String, default: '' },
+    logoPublicId: { type: String, default: '' },
     order: { type: Number, default: 0 },
   },
   { timestamps: true }

@@ -1,5 +1,21 @@
 export type ProjectStatus = 'Completed' | 'In Progress' | 'Planned';
 
+export interface IMedia {
+  _id: string;
+  url: string;
+  secure_url: string;
+  cloudinaryPublicId: string;
+  originalFilename: string;
+  format: string;
+  size: number;
+  width?: number;
+  height?: number;
+  section: string;
+  altText?: string;
+  mimeType: string;
+  createdAt: string;
+}
+
 export type SkillCategory =
   | 'Programming Languages'
   | 'Frontend Development'
@@ -33,6 +49,12 @@ export interface IProfile {
   isAvailableForHire: boolean;
   availabilityMessage: string;
   avatarUrl?: string;
+  avatarPublicId?: string;
+  heroVisualType?: 'photo' | 'globe';
+  aboutImageUrl?: string;
+  aboutImagePublicId?: string;
+  heroBgUrl?: string;
+  heroBgPublicId?: string;
 }
 
 export interface IProject {

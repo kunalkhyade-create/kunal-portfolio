@@ -8,6 +8,8 @@ export interface ICertification extends Document {
   verificationUrl?: string;
   imageUrl?: string;
   imagePublicId?: string;
+  fileUrl?: string;
+  filePublicId?: string;
   order: number;
   isPublished: boolean;
 }
@@ -21,6 +23,8 @@ const CertificationSchema = new Schema<ICertification>(
     verificationUrl: { type: String, default: '' },
     imageUrl: { type: String, default: '' },
     imagePublicId: { type: String, default: '' },
+    fileUrl: { type: String, default: '' },
+    filePublicId: { type: String, default: '' },
     order: { type: Number, default: 0 },
     isPublished: { type: Boolean, default: true, index: true },
   },

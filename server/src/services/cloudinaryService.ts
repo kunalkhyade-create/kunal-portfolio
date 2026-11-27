@@ -5,6 +5,11 @@ import { AppError } from '../utils/AppError.js';
 export interface UploadResult {
   secure_url: string;
   public_id: string;
+  width?: number;
+  height?: number;
+  format?: string;
+  bytes?: number;
+  original_filename?: string;
 }
 
 export const uploadBufferToCloudinary = async (
@@ -30,6 +35,11 @@ export const uploadBufferToCloudinary = async (
           resolve({
             secure_url: result.secure_url,
             public_id: result.public_id,
+            width: result.width,
+            height: result.height,
+            format: result.format,
+            bytes: result.bytes,
+            original_filename: result.original_filename || originalFilename,
           });
         }
       );
@@ -45,12 +55,18 @@ export const uploadBufferToCloudinary = async (
   console.log(`[Cloudinary Mock] Cloudinary not configured. Generating simulated asset URL for "${folder}/${originalFilename || 'asset'}"`);
   const simulatedPublicId = `dev_mock_${Date.now()}_${Math.random().toString(36).substring(7)}`;
   const base64Data = buffer.toString('base64');
-  const mimePrefix = resourceType === 'raw' ? 'application/pdf' : 'image/png';
+  const isPdf = resourceType === 'raw' || originalFilename?.toLowerCase().endsWith('.pdf');
+  const mimePrefix = isPdf ? 'application/pdf' : 'image/png';
   const dataUrl = `data:${mimePrefix};base64,${base64Data}`;
 
   return {
     secure_url: dataUrl,
     public_id: simulatedPublicId,
+    width: 1200,
+    height: 800,
+    format: isPdf ? 'pdf' : 'png',
+    bytes: buffer.length,
+    original_filename: originalFilename || 'asset',
   };
 };
 

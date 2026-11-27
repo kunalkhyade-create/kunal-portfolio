@@ -5,6 +5,13 @@ export interface IWebsiteSettings extends Document {
   metaDescription: string;
   keywords: string[];
   ogImageUrl?: string;
+  ogImagePublicId?: string;
+  logoUrl?: string;
+  logoPublicId?: string;
+  faviconUrl?: string;
+  faviconPublicId?: string;
+  heroBackgroundUrl?: string;
+  heroBackgroundPublicId?: string;
   footerText: string;
   publishedSections: {
     hero: boolean;
@@ -43,6 +50,13 @@ const WebsiteSettingsSchema = new Schema<IWebsiteSettings>(
       ],
     },
     ogImageUrl: { type: String, default: '' },
+    ogImagePublicId: { type: String, default: '' },
+    logoUrl: { type: String, default: '' },
+    logoPublicId: { type: String, default: '' },
+    faviconUrl: { type: String, default: '' },
+    faviconPublicId: { type: String, default: '' },
+    heroBackgroundUrl: { type: String, default: '' },
+    heroBackgroundPublicId: { type: String, default: '' },
     footerText: {
       type: String,
       default: 'Built with MERN Stack, TypeScript, and Three.js. Designed for high performance and clean aesthetics.',

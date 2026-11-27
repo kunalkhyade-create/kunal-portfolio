@@ -148,4 +148,22 @@ export const adminService = {
     const res = await api.put('/settings', payload);
     return res.data;
   },
+
+  // Media Library
+  media: {
+    getAll: async (params?: { section?: string; search?: string }) => {
+      const res = await api.get('/media', { params });
+      return res.data as { success: boolean; count: number; media: any[] };
+    },
+    upload: async (formData: FormData) => {
+      const res = await api.post('/media', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return res.data;
+    },
+    delete: async (id: string) => {
+      const res = await api.delete(`/media/${id}`);
+      return res.data;
+    },
+  },
 };

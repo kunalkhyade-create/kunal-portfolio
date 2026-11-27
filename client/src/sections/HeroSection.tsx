@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, FileDown, Github, Linkedin, Mail, Sparkles, MapPin } from 'lucide-react';
+import { ArrowRight, FileDown, Github, Linkedin, Mail, Sparkles, MapPin, Code2 } from 'lucide-react';
 import { usePortfolioData } from '../context/PortfolioDataContext';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
@@ -18,6 +18,12 @@ export const HeroSection: React.FC = () => {
   const resumeUrl =
     activeResume?.fileUrl ||
     'https://raw.githubusercontent.com/kunalkhyade-create/resume/main/Kunal_Khyade_Resume.pdf';
+
+  // Determine right-side visual: Photo vs 3D Globe
+  // Default to photo if uploaded, otherwise fallback to 3D Globe
+  const isGlobeSelected = profile?.heroVisualType === 'globe';
+  const hasAvatar = Boolean(profile?.avatarUrl && profile.avatarUrl.trim().length > 0);
+  const showPhoto = !isGlobeSelected && hasAvatar;
 
   return (
     <section id="home" className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
@@ -131,16 +137,69 @@ export const HeroSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: 3D Interactive WebGL Scene (5 cols) */}
+          {/* Right Column: Visual Area (5 cols) - Profile Photo or 3D Globe */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex items-center justify-center relative"
+            className="lg:col-span-5 flex items-center justify-center relative select-none"
           >
-            <div className="w-full relative flex items-center justify-center">
-              <HeroScene />
-            </div>
+            {showPhoto ? (
+              /* Premium Developer Profile Photograph Frame */
+              <div className="relative group w-full flex items-center justify-center py-4">
+                {/* Multi-layered ambient lighting glows */}
+                <div className="absolute -inset-4 bg-gradient-to-tr from-primary/30 via-secondary/20 to-primary/15 rounded-[40px] blur-3xl opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                <div className="absolute w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] bg-primary/20 rounded-full blur-[80px] pointer-events-none -z-10" />
+
+                {/* Outer sophisticated gradient border container */}
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="relative p-[2px] rounded-[32px] bg-gradient-to-tr from-primary/70 via-secondary/40 to-primary/30 shadow-[0_0_50px_rgba(139,92,246,0.25)] group-hover:shadow-[0_0_70px_rgba(139,92,246,0.4)] transition-shadow duration-500"
+                >
+                  {/* Inner card container */}
+                  <div className="relative rounded-[30px] bg-[#11131B]/95 backdrop-blur-2xl p-3 sm:p-4 border border-white/10 overflow-hidden">
+                    {/* Top corner code badge */}
+                    <div className="absolute top-4 right-4 z-20 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono text-secondary">
+                      <Code2 className="w-3 h-3 text-primary" />
+                      <span>dev</span>
+                    </div>
+
+                    {/* Image frame */}
+                    <div className="relative w-[270px] h-[340px] sm:w-[320px] sm:h-[400px] lg:w-[340px] lg:h-[420px] rounded-2xl overflow-hidden bg-[#08090D] shadow-inner">
+                      <img
+                        src={profile!.avatarUrl}
+                        alt={profile?.name || 'Kunal Khyade'}
+                        className="w-full h-full object-cover object-top transform transition-transform duration-700 ease-out group-hover:scale-105"
+                        loading="eager"
+                      />
+
+                      {/* Subtle Vignette & Gradient Overlays */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#08090D]/90 via-[#08090D]/20 to-transparent pointer-events-none" />
+
+                      {/* Bottom Floating Info Pill */}
+                      <div className="absolute bottom-3.5 left-3.5 right-3.5 p-3 rounded-xl bg-[#11131B]/85 backdrop-blur-md border border-white/10 shadow-lg flex items-center justify-between">
+                        <div>
+                          <p className="text-xs font-bold text-foreground truncate">
+                            {profile?.name || 'Kunal Khyade'}
+                          </p>
+                          <p className="text-[10px] text-muted truncate">Full-Stack MERN Developer</p>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0 px-2 py-0.5 rounded-full bg-success/10 border border-success/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                          <span className="text-[10px] font-medium text-success">Active</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            ) : (
+              /* Interactive 3D WebGL Globe Scene */
+              <div className="w-full relative flex items-center justify-center">
+                <HeroScene />
+              </div>
+            )}
           </motion.div>
         </div>
       </div>

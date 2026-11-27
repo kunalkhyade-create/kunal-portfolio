@@ -2,6 +2,12 @@ import mongoose, { Document, Schema } from 'mongoose';
 
 export type ProjectStatus = 'Completed' | 'In Progress' | 'Planned';
 
+export interface IProjectScreenshot {
+  url: string;
+  publicId?: string;
+  caption?: string;
+}
+
 export interface IProject extends Document {
   title: string;
   slug: string;
@@ -13,7 +19,7 @@ export interface IProject extends Document {
   liveUrl?: string;
   thumbnailUrl: string;
   thumbnailPublicId?: string;
-  screenshots: string[];
+  screenshots: Array<string | IProjectScreenshot>;
   status: ProjectStatus;
   order: number;
   isPublished: boolean;
@@ -34,7 +40,7 @@ const ProjectSchema = new Schema<IProject>(
     liveUrl: { type: String, trim: true, default: '' },
     thumbnailUrl: { type: String, default: '' },
     thumbnailPublicId: { type: String, default: '' },
-    screenshots: [{ type: String }],
+    screenshots: [{ type: Schema.Types.Mixed }],
     status: {
       type: String,
       enum: ['Completed', 'In Progress', 'Planned'],

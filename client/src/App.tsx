@@ -20,6 +20,7 @@ import { AdminCertifications } from './admin/AdminCertifications';
 import { AdminResume } from './admin/AdminResume';
 import { AdminMessages } from './admin/AdminMessages';
 import { AdminSettings } from './admin/AdminSettings';
+import { AdminMediaLibrary } from './admin/AdminMediaLibrary';
 
 export const App: React.FC = () => {
   return (
@@ -54,6 +55,7 @@ export const App: React.FC = () => {
               <Route path="resume" element={<AdminResume />} />
               <Route path="messages" element={<AdminMessages />} />
               <Route path="settings" element={<AdminSettings />} />
+              <Route path="media" element={<AdminMediaLibrary />} />
             </Route>
 
             {/* 404 Fallback */}
